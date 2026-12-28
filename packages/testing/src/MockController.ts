@@ -185,6 +185,7 @@ export class MockController {
 			},
 			// FIXME: Take from the controller capabilities
 			sdkVersion: undefined,
+			manufacturerId: undefined,
 			requestStorage,
 		};
 

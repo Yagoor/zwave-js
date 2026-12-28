@@ -943,6 +943,7 @@ export class Driver
 		return {
 			getDeviceConfig: (nodeId) => this.getDeviceConfig(nodeId),
 			sdkVersion: this._controller?.sdkVersion,
+			manufacturerId: this._controller?.manufacturerId,
 			requestStorage: this._requestStorage,
 			ownNodeId: this._controller?.ownNodeId ?? 0, // Unspecified node ID
 			homeId: this._controller?.homeId ?? 0x55555555, // Invalid home ID

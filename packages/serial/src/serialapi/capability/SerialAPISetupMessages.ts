@@ -226,6 +226,8 @@ export class SerialAPISetup_CommandUnsupportedResponse extends SerialAPISetupRes
 
 // =============================================================================
 
+const SILICON_LABS_MANUFACTURER_ID = 0x0000;
+
 @subCommandRequest(SerialAPISetupCommand.GetSupportedCommands)
 export class SerialAPISetup_GetSupportedCommandsRequest extends SerialAPISetupRequest {}
 
@@ -256,8 +258,10 @@ export class SerialAPISetup_GetSupportedCommandsResponse extends SerialAPISetupR
 				raw.payload.subarray(1),
 				// According to the Host API specification, the first bit (bit 0) should be GetSupportedCommands
 				// However, in Z-Wave SDK < 7.19.1, the entire bitmask is shifted by 1 bit and
-				// GetSupportedCommands is encoded in the second bit (bit 1)
-				sdkVersionLt(ctx.sdkVersion, "7.19.1")
+				// GetSupportedCommands is encoded in the second bit (bit 1).
+				// Other implementations of the Host API number their versions differently
+				ctx.manufacturerId === SILICON_LABS_MANUFACTURER_ID
+						&& sdkVersionLt(ctx.sdkVersion, "7.19.1")
 					? SerialAPISetupCommand.Unsupported
 					: SerialAPISetupCommand.GetSupportedCommands,
 			);

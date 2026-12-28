@@ -44,6 +44,7 @@ export interface MessageParsingContext extends HostIDs, GetDeviceConfig {
 	/** How many bytes a node ID occupies in serial API commands */
 	nodeIdType: NodeIDType;
 	sdkVersion: string | undefined;
+	manufacturerId: number | undefined;
 	requestStorage: Map<FunctionType, Record<string, unknown>> | undefined;
 	origin?: MessageOrigin;
 }

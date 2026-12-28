@@ -10,7 +10,10 @@ test("GetSupportedCommandsResponse with extended bitmask parses correctly (pre-7
 		"hex",
 	);
 
-	const msg = Message.parse(data, { sdkVersion: "7.19.0" } as any);
+	const msg = Message.parse(data, {
+		sdkVersion: "7.19.0",
+		manufacturerId: 0x0000,
+	} as any);
 	t.expect(msg instanceof SerialAPISetup_GetSupportedCommandsResponse).toBe(
 		true,
 	);
@@ -28,7 +31,31 @@ test("GetSupportedCommandsResponse with extended bitmask parses correctly (post-
 		"hex",
 	);
 
-	const msg = Message.parse(data, { sdkVersion: "7.19.1" } as any);
+	const msg = Message.parse(data, {
+		sdkVersion: "7.19.1",
+		manufacturerId: 0x0000,
+	} as any);
+	t.expect(msg instanceof SerialAPISetup_GetSupportedCommandsResponse).toBe(
+		true,
+	);
+	const supported = (msg as SerialAPISetup_GetSupportedCommandsResponse)
+		.supportedCommands;
+
+	t.expect(supported).toStrictEqual([
+		0x01, 0x02, 0x04, 0x08, 0x10, 0x11, 0x20, 0x40, 0x80,
+	]);
+});
+
+test("GetSupportedCommandsResponse with extended bitmask parses correctly (other manufacturers ignore the version)", async (t) => {
+	const data = Bytes.from(
+		"0116010b01ff8b8001800000008000000000000000800097",
+		"hex",
+	);
+
+	const msg = Message.parse(data, {
+		sdkVersion: "1.0.0",
+		manufacturerId: 0x1234,
+	} as any);
 	t.expect(msg instanceof SerialAPISetup_GetSupportedCommandsResponse).toBe(
 		true,
 	);
